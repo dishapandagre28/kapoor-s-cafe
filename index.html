@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapoor's Café — Chai Snacks Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     CUSTOM CURSOR
+══════════════════════════════════════════════ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<!-- ══════════════════════════════════════════════
+     LOADER
+══════════════════════════════════════════════ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">K</div>
+    <div class="loader-text">Kapoor's Café</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-k">K</span>
+    <span class="logo-text">apoor's Café</span>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#menu" class="nav-link">Menu</a>
+    <a href="#gallery" class="nav-link">Gallery</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Reserve a Table</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <!-- 3-D canvas background -->
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Particle field -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Neon grid overlay -->
+  <div class="neon-grid"></div>
+
+  <!-- Hero background image -->
+  <div class="hero-bg-img" style="background-image:url('images/hero.jpg')"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Jai Guru Ji ✦</p>
+    <h1 class="hero-title">
+      <span class="title-line" data-text="Kapoor's">Kapoor's</span>
+      <span class="title-line accent" data-text="Café">Café</span>
+    </h1>
+    <p class="hero-sub">Chai · Snacks · Vibes</p>
+    <p class="hero-desc">Where every sip tells a story and every bite brings you home</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">
+        <span>Explore Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="5000">0</span><span class="stat-label">Happy Customers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="30">0</span><span class="stat-label">Menu Items</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="10">0</span><span class="stat-label">Years of Warmth</span></div>
+    </div>
+  </div>
+
+  <!-- Floating 3-D cup -->
+  <div class="hero-3d-cup" id="hero3dCup">
+    <div class="cup-wrapper">
+      <div class="cup-body">
+        <div class="cup-face front"></div>
+        <div class="cup-face back"></div>
+        <div class="cup-face left"></div>
+        <div class="cup-face right"></div>
+        <div class="cup-face top">
+          <div class="chai-liquid"></div>
+          <div class="steam s1"></div>
+          <div class="steam s2"></div>
+          <div class="steam s3"></div>
+        </div>
+        <div class="cup-face bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     MARQUEE STRIP
+══════════════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Chai ✦</span><span>Sandwich ✦</span><span>Pasta ✦</span>
+    <span>Shakes ✦</span><span>Maggi ✦</span><span>Coffee ✦</span>
+    <span>Espresso ✦</span><span>Cappuccino ✦</span><span>Latte ✦</span>
+    <span>Chai ✦</span><span>Sandwich ✦</span><span>Pasta ✦</span>
+    <span>Shakes ✦</span><span>Maggi ✦</span><span>Coffee ✦</span>
+    <span>Espresso ✦</span><span>Cappuccino ✦</span><span>Latte ✦</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ABOUT SECTION
+══════════════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="about-bg-text">STORY</div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-stack">
+          <div class="img-card img-card-1">
+            <img src="images/interior.jpg" alt="Kapoor's Café interior" loading="lazy" />
+            <div class="img-card-glow"></div>
+          </div>
+          <div class="img-card img-card-2">
+            <img src="images/menu.jpg" alt="Menu items at Kapoor's" loading="lazy" />
+            <div class="img-card-glow"></div>
+          </div>
+          <div class="about-badge">
+            <div class="badge-inner">
+              <span class="badge-top">Since</span>
+              <span class="badge-year">2015</span>
+              <span class="badge-bot">Bhopal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">More Than Just a Café,<br/>It's a <em>Feeling</em></h2>
+        <p class="about-text">
+          Kapoor's Café was born from a simple belief — that the best conversations
+          happen over a steaming kulhad of chai. Nestled in the heart of Bhopal,
+          we're your neighbourhood chai snacks bar serving up warmth, flavour,
+          and unforgettable moments.
+        </p>
+        <p class="about-text">
+          From our signature masala chai brewed fresh every hour, to our
+          perfectly grilled sandwiches and comforting maggi — every item on our
+          menu is made with love, spice, and a whole lot of soul.
+        </p>
+        <div class="about-features">
+          <div class="feature">
+            <div class="feature-icon">🫖</div>
+            <div>
+              <strong>Fresh Brewed Daily</strong>
+              <span>Chai made the authentic way</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌿</div>
+            <div>
+              <strong>Locally Sourced</strong>
+              <span>Ingredients from local vendors</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🎵</div>
+            <div>
+              <strong>Vibes & Music</strong>
+              <span>Perfect ambiance every time</span>
+            </div>
+          </div>
+        </div>
+        <a href="#menu" class="btn-primary">View Our Menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     MENU SECTION
+══════════════════════════════════════════════ -->
+<section class="menu-section" id="menu">
+  <div class="menu-bg-text">MENU</div>
+  <div class="container">
+    <p class="section-label center">What We Serve</p>
+    <h2 class="section-title center">Our <em>Signature</em> Menu</h2>
+
+    <div class="menu-tabs" id="menu-tabs">
+      <button class="tab active" data-category="chai">☕ Chai & Drinks</button>
+      <button class="tab" data-category="snacks">🥪 Snacks</button>
+      <button class="tab" data-category="mains">🍝 Mains</button>
+      <button class="tab" data-category="shakes">🥤 Shakes</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <!-- Chai & Drinks -->
+      <div class="menu-card" data-category="chai">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🫖</div>
+          <div class="menu-card-content">
+            <h3>Masala Chai</h3>
+            <p>Our legendary spiced brew in a traditional kulhad</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹20</span>
+              <span class="menu-tag">Bestseller ⭐</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="chai">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">☕</div>
+          <div class="menu-card-content">
+            <h3>Cutting Chai</h3>
+            <p>Half cup, full flavour — the Mumbai way</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹15</span>
+              <span class="menu-tag">Classic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="chai">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">☕</div>
+          <div class="menu-card-content">
+            <h3>Cappuccino</h3>
+            <p>Rich espresso with velvety foam art</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹80</span>
+              <span class="menu-tag">Popular</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="chai">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">☕</div>
+          <div class="menu-card-content">
+            <h3>Cold Coffee</h3>
+            <p>Chilled, creamy, and absolutely refreshing</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹70</span>
+              <span class="menu-tag">Summer Hit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snacks -->
+      <div class="menu-card" data-category="snacks" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🥪</div>
+          <div class="menu-card-content">
+            <h3>Grilled Sandwich</h3>
+            <p>Stuffed with spiced veggies, grilled to perfection</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹60</span>
+              <span class="menu-tag">Bestseller ⭐</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="snacks" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍞</div>
+          <div class="menu-card-content">
+            <h3>Paneer Sandwich</h3>
+            <p>Creamy paneer with herbs and chutney</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹80</span>
+              <span class="menu-tag">Veg Special</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="snacks" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🥐</div>
+          <div class="menu-card-content">
+            <h3>Pav Bhaji Toast</h3>
+            <p>Mumbai street style pav bhaji on toasted bread</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹70</span>
+              <span class="menu-tag">Street Style</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="snacks" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🧆</div>
+          <div class="menu-card-content">
+            <h3>Bread Pakoda</h3>
+            <p>Crispy fried bread with spiced potato filling</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹40</span>
+              <span class="menu-tag">Chai Partner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mains -->
+      <div class="menu-card" data-category="mains" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍝</div>
+          <div class="menu-card-content">
+            <h3>Special Maggi</h3>
+            <p>Desi-style maggi with veggies and secret masala</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹50</span>
+              <span class="menu-tag">Comfort Food ❤️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="mains" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍜</div>
+          <div class="menu-card-content">
+            <h3>Pasta Arrabbiata</h3>
+            <p>Red chilli pasta with Italian herbs</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹90</span>
+              <span class="menu-tag">Italian Desi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="mains" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍕</div>
+          <div class="menu-card-content">
+            <h3>Cheesy Pasta</h3>
+            <p>Creamy white sauce pasta loaded with cheese</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹110</span>
+              <span class="menu-tag">Cheesy Delight</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="mains" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🥘</div>
+          <div class="menu-card-content">
+            <h3>Combo Thali</h3>
+            <p>Chai + Sandwich + Maggi — the full Kapoor's experience</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹120</span>
+              <span class="menu-tag">Best Value 🔥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shakes -->
+      <div class="menu-card" data-category="shakes" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🥤</div>
+          <div class="menu-card-content">
+            <h3>Mango Shake</h3>
+            <p>Fresh Alphonso mangoes blended to creamy perfection</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹80</span>
+              <span class="menu-tag">Summer Fav ☀️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="shakes" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍫</div>
+          <div class="menu-card-content">
+            <h3>Chocolate Shake</h3>
+            <p>Rich dark chocolate with ice cream</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹90</span>
+              <span class="menu-tag">Choco Heaven</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="shakes" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍓</div>
+          <div class="menu-card-content">
+            <h3>Strawberry Shake</h3>
+            <p>Fresh strawberry blended with chilled milk</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹85</span>
+              <span class="menu-tag">Berry Good</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="shakes" style="display:none">
+        <div class="menu-card-inner">
+          <div class="menu-emoji">🍌</div>
+          <div class="menu-card-content">
+            <h3>Banana Shake</h3>
+            <p>Thick and creamy banana with honey</p>
+            <div class="menu-footer">
+              <span class="menu-price">₹70</span>
+              <span class="menu-tag">Energy Boost</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     EXPERIENCE SECTION  (Parallax cards)
+══════════════════════════════════════════════ -->
+<section class="experience" id="experience">
+  <div class="container">
+    <p class="section-label center">The Kapoor's Experience</p>
+    <h2 class="section-title center">Every Visit is a<br/><em>Memory</em></h2>
+    <div class="exp-cards">
+      <div class="exp-card" data-tilt>
+        <div class="exp-card-bg" style="background-image: url('images/chai.jpg')"></div>
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <div class="exp-icon">🫖</div>
+          <h3>Chai Culture</h3>
+          <p>Authentic kulhad chai brewed fresh every hour with the finest spices</p>
+        </div>
+      </div>
+      <div class="exp-card" data-tilt>
+        <div class="exp-card-bg" style="background-image: url('images/food.jpg')"></div>
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <div class="exp-icon">🥪</div>
+          <h3>Fresh Bites</h3>
+          <p>Handcrafted sandwiches and snacks made fresh for every order</p>
+        </div>
+      </div>
+      <div class="exp-card" data-tilt>
+        <div class="exp-card-bg" style="background-image: url('images/interior.jpg')"></div>
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <div class="exp-icon">✨</div>
+          <h3>Neon Vibes</h3>
+          <p>An atmosphere that hits different — especially after dark</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     GALLERY
+══════════════════════════════════════════════ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-bg-text">GALLERY</div>
+  <div class="container">
+    <p class="section-label center">Captured Moments</p>
+    <h2 class="section-title center">Life at<br/><em>Kapoor's</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g-large">
+      <img src="images/hero.jpg" alt="Kapoor's Café exterior at night" loading="lazy" />
+      <div class="gallery-item-overlay">
+        <span>Our Café</span>
+      </div>
+    </div>
+    <div class="gallery-item g-tall">
+      <img src="images/chai.jpg" alt="Chai kulhad moments" loading="lazy" />
+      <div class="gallery-item-overlay">
+        <span>Chai Moments</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/food.jpg" alt="Grilled sandwiches" loading="lazy" />
+      <div class="gallery-item-overlay">
+        <span>Fresh Bites</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/interior.jpg" alt="Neon lit interior" loading="lazy" />
+      <div class="gallery-item-overlay">
+        <span>Night Vibes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label center">What People Say</p>
+    <h2 class="section-title center">Loved by <em>Thousands</em></h2>
+    <div class="testimonial-track" id="testimonial-track">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Best chai in Bhopal, hands down. The kulhad chai hits different at Kapoor's. I come here every morning!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <strong>Rahul Sharma</strong>
+            <span>Regular Customer</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The ambiance is so cozy and the grilled sandwiches are absolutely 🔥. Perfect spot for evening hangouts!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <strong>Priya Verma</strong>
+            <span>Food Blogger</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Kapoor's Café is our group's go-to place. The maggi and chai combo is unbeatable. Pure nostalgia every time!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <strong>Arjun Kapoor</strong>
+            <span>College Student</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The neon lights, the music, the chai — everything about this place is perfect. Highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <strong>Sneha Joshi</strong>
+            <span>Office Worker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonial-dots"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT / LOCATION
+══════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-bg-text">VISIT</div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Come Visit<br/><em>Kapoor's</em></h2>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Location</strong>
+              <span>Hamidia Road, Bhopal, Madhya Pradesh</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Phone</strong>
+              <span><a href="tel:9627057407">9627057407</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <strong>Hours</strong>
+              <span>Mon–Sun: 7:00 AM – 11:00 PM</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🎵</div>
+            <div>
+              <strong>Vibes</strong>
+              <span>Live music on weekends 🎸</span>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div class="form-card">
+          <h3>Reserve Your Spot</h3>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Your Name" required />
+              <label for="name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="phone" placeholder="Phone Number" required />
+              <label for="phone">Phone Number</label>
+            </div>
+            <div class="form-group">
+              <input type="date" id="date" required />
+              <label for="date">Date</label>
+            </div>
+            <div class="form-group">
+              <select id="guests" required>
+                <option value="">Number of Guests</option>
+                <option>1–2</option>
+                <option>3–5</option>
+                <option>6–10</option>
+                <option>10+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea id="message" placeholder="Any special requests?" rows="3"></textarea>
+              <label for="message">Special Requests</label>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <span>Book a Table</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-k">K</span>
+          <span class="logo-text">apoor's Café</span>
+        </div>
+        <p>Chai · Snacks · Vibes<br/>Jai Guru Ji 🙏</p>
+      </div>
+      <div class="footer-links-group">
+        <strong>Quick Links</strong>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links-group">
+        <strong>Menu Highlights</strong>
+        <a href="#menu">Masala Chai</a>
+        <a href="#menu">Grilled Sandwich</a>
+        <a href="#menu">Special Maggi</a>
+        <a href="#menu">Pasta</a>
+        <a href="#menu">Shakes</a>
+      </div>
+      <div class="footer-links-group">
+        <strong>Contact</strong>
+        <a href="tel:9627057407">9627057407</a>
+        <span>Hamidia Road, Bhopal</span>
+        <span>Open 7 AM – 11 PM</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Kapoor's Café. All rights reserved.</span>
+      <span>Made with ❤️ in Bhopal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <span>✅ Reservation request sent! We'll call you shortly.</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
